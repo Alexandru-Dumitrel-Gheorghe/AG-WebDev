@@ -1,0 +1,301 @@
+.faqSection {
+  width: 100%;
+  padding: 5rem 0;
+  background: var(--faq-bg);
+  position: relative;
+  transition: background 0.3s ease;
+  overflow-x: clip; /* ← adaugă asta */
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Grid Layout */
+.faqGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 4rem;
+  align-items: flex-start;
+}
+
+/* Left Column - Header */
+.left {
+  position: sticky;
+  top: 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-width: 300px;
+  max-width: 550px;
+}
+
+.headerContent {
+  max-width: 42rem;
+  text-align: left;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  font-family: "Inter", sans-serif;
+  color: var(--section-title-color);
+  letter-spacing: -0.03em;
+  margin: 0 0 1.5rem;
+  line-height: 1.2;
+  transition: color 0.3s ease;
+}
+
+.sectionTitle span {
+  color: var(--accent-color);
+  position: relative;
+}
+
+.sectionDesc {
+  color: var(--section-desc-color);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  padding-left: 1rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.sectionDesc::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  height: calc(100% - 0.5rem);
+  width: 2px;
+  background: var(--section-desc-line);
+  transition: background 0.3s ease;
+}
+
+/* Right Column - Accordion */
+.right {
+  width: 100%;
+  max-width: 700px;
+}
+
+.accordionContainer {
+  width: 100%;
+}
+
+.accordionItem {
+  border: 1px solid var(--accordion-border);
+  border-radius: 1rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  background: var(--accordion-bg);
+  transition: all 0.3s ease;
+}
+
+.accordionItem:hover {
+  border-color: var(--accent-color);
+}
+
+.accordionButton {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.3s ease;
+}
+
+.accordionButton:hover {
+  background: var(--accordion-hover-bg);
+}
+
+.accordionButton.active {
+  background: var(--accordion-active-bg);
+}
+
+.accordionHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.icon {
+  color: var(--accordion-icon-color);
+  width: 3rem;
+  height: 3rem;
+  min-width: 3rem;
+  border-radius: 50%;
+  background: var(--accordion-icon-bg);
+  padding: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.title {
+  font-size: clamp(1.1rem, 1.25vw, 1.25rem);
+  font-weight: 500;
+  color: var(--accordion-title-color);
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-family: "Inter", sans-serif;
+  transition: color 0.3s ease;
+}
+
+.accordionIcon {
+  flex-shrink: 0;
+  transition: transform 0.3s ease, color 0.3s ease;
+  color: var(--accent-color);
+}
+
+.accordionButton.active .accordionIcon {
+  transform: rotate(180deg);
+}
+
+.accordionContent {
+  overflow: hidden;
+}
+
+.accordionAnswer {
+  padding: 0 1.5rem 1.25rem 5.5rem;
+}
+
+.description {
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  color: var(--accordion-desc-color);
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .faqGrid {
+    gap: 3rem;
+  }
+
+  .accordionAnswer {
+    padding: 0 1.25rem 1.25rem 5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .faqGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .left {
+    position: static;
+    max-width: 100%;
+  }
+
+  .right {
+    max-width: 100%;
+  }
+
+  .sectionTitle {
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+  }
+
+  .sectionDesc {
+    font-size: clamp(1rem, 1.5vw, 1.1rem);
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .faqSection {
+    padding: 3rem 0;
+  }
+
+  .accordionButton {
+    padding: 1rem 1.25rem;
+  }
+
+  .accordionHeader {
+    gap: 1rem;
+  }
+
+  .icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0.5rem;
+  }
+
+  .accordionAnswer {
+    padding: 0 1rem 1rem 4.5rem;
+  }
+
+  .sectionDesc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 0.75rem;
+  }
+
+  .accordionButton {
+    padding: 0.9rem 1rem;
+  }
+
+  .accordionHeader {
+    gap: 0.8rem;
+  }
+
+  .icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+  }
+
+  .accordionAnswer {
+    padding: 0 0.75rem 0.9rem 4rem;
+  }
+
+  .title {
+    font-size: 1.05rem;
+  }
+
+  .description {
+    font-size: 0.9rem;
+  }
+
+  .sectionDesc {
+    padding-left: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .sectionDesc::before {
+    left: 0.25rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .accordionAnswer {
+    padding: 0 0.5rem 0.8rem 3.5rem;
+  }
+
+  .accordionButton {
+    padding: 0.8rem 0.75rem;
+  }
+
+  .icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    padding: 0.4rem;
+  }
+}
